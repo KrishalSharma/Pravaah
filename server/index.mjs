@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const app = express()
 const port = Number(process.env.PORT || 5173)
+const host = process.env.HOST || '127.0.0.1'
 const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL)
 const model = process.env.OPENAI_MODEL || 'gpt-4.1-mini'
 const speechModel = process.env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts'
@@ -234,8 +235,8 @@ if (isProduction) {
 }
 
 if (!process.env.VERCEL) {
-  app.listen(port, '127.0.0.1', () => {
-    console.log(`Pravaah is running at http://127.0.0.1:${port}`)
+  app.listen(port, host, () => {
+    console.log(`Pravaah is running at http://${host}:${port}`)
     console.log(process.env.OPENAI_API_KEY ? `Aara is connected to OpenAI (${model})` : 'Aara is using local fallbacks — add OPENAI_API_KEY to .env to connect OpenAI')
   })
 }

@@ -4,7 +4,19 @@ A voice-first AI speaking and communication coach. Wispr Flow provides the raw t
 
 **Live prototype:** [pravaah-sable.vercel.app](https://pravaah-sable.vercel.app)
 
-## Quick start — no secret keys required
+## Examiner quick start — Docker Compose
+
+No `.env` file or secret key is required:
+
+```bash
+docker compose up --build
+```
+
+Open [http://localhost:3000](http://localhost:3000). The mapped port shows Pravaah itself, and `/api/health` reports that optional AI services are not configured. Stop it with `docker compose down`.
+
+The Compose setup builds the Vite frontend, starts the production Express server on `0.0.0.0:3000`, and includes a health check. If optional environment variables exist, Compose passes them through; otherwise every value has a safe blank or local default.
+
+## Local quick start — no secret keys required
 
 Pravaah starts in local demo mode without an `.env` file or any API credentials:
 

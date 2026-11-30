@@ -1,0 +1,15 @@
+.git
+.github
+.vercel
+.env
+.env.*
+!.env.example
+node_modules
+dist
+*.log
+*.tsbuildinfo
+.DS_Store
+.build
+assets
+output
+tmp
