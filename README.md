@@ -2,6 +2,8 @@
 
 A voice-first AI speaking and communication coach. Wispr Flow provides the raw transcript; OpenAI powers contextual coaching and qualitative analysis.
 
+**Live prototype:** [pravaah-sable.vercel.app](https://pravaah-sable.vercel.app)
+
 ## Quick start — no secret keys required
 
 Pravaah starts in local demo mode without an `.env` file or any API credentials:
