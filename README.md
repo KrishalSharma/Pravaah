@@ -2,24 +2,37 @@
 
 A voice-first AI speaking and communication coach. Wispr Flow provides the raw transcript; OpenAI powers contextual coaching and qualitative analysis.
 
-## Connect OpenAI
+## Quick start — no secret keys required
+
+Pravaah starts in local demo mode without an `.env` file or any API credentials:
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173). In no-key mode, the interface, practice flows, deterministic objective metrics, local scoring, and local history remain available. OpenAI coaching, neural voice, Supabase authentication, and cloud history are optional enhancements.
+
+No real secret keys are included in this repository. `.env` files are ignored by Git, and `.env.example` contains blank credential fields only.
+
+## Optional: connect OpenAI
 
 1. In Terminal, open the project:
 
    ```bash
-   cd /Users/krishal/Desktop/Pravaah
+   cd Pravaah
    ```
 
-2. Create your private environment file:
+2. Create your private environment file only if you want AI coaching and neural voice:
 
    ```bash
    cp .env.example .env
    ```
 
-3. Open `.env` in a text editor and replace `sk-your-key-here` with your OpenAI API key:
+3. Open `.env` in a text editor and add your OpenAI API key:
 
    ```text
-   OPENAI_API_KEY=sk-...
+   OPENAI_API_KEY=
    OPENAI_MODEL=gpt-4.1-mini
    OPENAI_TTS_MODEL=gpt-4o-mini-tts
    OPENAI_TTS_VOICE=marin
@@ -38,7 +51,7 @@ A voice-first AI speaking and communication coach. Wispr Flow provides the raw t
 
 Restart `npm run dev` after changing `.env`.
 
-## Permanent user history with Supabase
+## Optional: permanent user history with Supabase
 
 Pravaah stores the complete user history in Supabase: practice sessions, every coach and learner message, raw transcripts, retries, objective metrics, and full feedback reports. Row Level Security ensures an authenticated user can only access their own rows.
 
